@@ -55,27 +55,9 @@
           <span class="neighbor-role">DevOps Engineer</span>
         </button>
       </div>
-      <div class="carousel-controls">
-        <button class="arrow previous" type="button" aria-label="Peran sebelumnya"><span aria-hidden="true">←</span></button>
-        <div class="indicators" role="group" aria-label="Pilih peran">
-          <button type="button" aria-label="Full Stack Developer" aria-current="true"></button>
-          <button type="button" aria-label="DevOps Engineer"></button>
-          <button type="button" aria-label="Data Platform Engineer"></button>
-          <button type="button" aria-label="Kubernetes Engineer"></button>
-          <button type="button" aria-label="Business Analyst"></button>
-        </div>
-        <button class="arrow next" type="button" aria-label="Peran berikutnya"><span aria-hidden="true">→</span></button>
-      </div>
-      <p class="carousel-caption">Geser untuk melihat peran lain <span aria-hidden="true">·</span> Durasi ilustratif</p>
-      <a class="timeline-link" href="#pencapaian">Lihat pencapaian <span aria-hidden="true">↓</span></a>
     </section>
 
-    <section class="achievements" id="pencapaian" aria-labelledby="achievements-title">
-      <header class="achievements-header">
-        <h2 id="achievements-title">Jejak <em>Pencapaian</em></h2>
-        <p class="achievements-role"></p>
-        <p class="achievements-note">Tahun dan pencapaian masih berupa contoh.</p>
-      </header>
+    <section class="achievements" id="pencapaian" aria-label="Timeline pencapaian">
       <div class="timeline">
         <svg class="timeline-track" aria-hidden="true">
           <path></path>
@@ -83,6 +65,7 @@
         </svg>
         <ol class="timeline-events" role="list"></ol>
       </div>
+      <p class="achievements-note">Durasi, tahun, dan pencapaian masih berupa contoh.</p>
       <template id="timeline-event">
         <li class="timeline-event">
           <div class="timeline-copy">

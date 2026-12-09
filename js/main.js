@@ -68,7 +68,6 @@ const unit = slide.querySelector('.unit');
 const role = slide.querySelector('.role');
 const previous = carousel.querySelector('.neighbor-prev');
 const next = carousel.querySelector('.neighbor-next');
-const indicators = [...document.querySelectorAll('.indicators button')];
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 let index = 0;
@@ -96,13 +95,6 @@ function render() {
   renderTimeline(item);
   updateNeighbor(previous, index - 1, 'sebelumnya');
   updateNeighbor(next, index + 1, 'berikutnya');
-  indicators.forEach((button, position) => {
-    if (position === index) {
-      button.setAttribute('aria-current', 'true');
-    } else {
-      button.removeAttribute('aria-current');
-    }
-  });
 }
 
 function clearDrag() {
@@ -112,9 +104,8 @@ function clearDrag() {
   slide.style.removeProperty('--drag-opacity');
 }
 
-function select(position, direction) {
-  const target = wrap(position);
-  if (target === index) return;
+function step(direction) {
+  const target = wrap(index + direction);
 
   outgoing?.remove();
   entrance?.cancel();
@@ -144,23 +135,8 @@ function select(position, direction) {
   render();
 }
 
-function step(direction) {
-  select(index + direction, direction);
-}
-
-for (const button of [previous, document.querySelector('.previous')]) {
-  button.addEventListener('click', () => step(-1));
-}
-for (const button of [next, document.querySelector('.next')]) {
-  button.addEventListener('click', () => step(1));
-}
-
-indicators.forEach((button, position) => {
-  button.addEventListener('click', () => {
-    const forward = wrap(position - index);
-    select(position, forward <= roles.length / 2 ? 1 : -1);
-  });
-});
+previous.addEventListener('click', () => step(-1));
+next.addEventListener('click', () => step(1));
 
 document.querySelector('.experience').addEventListener('keydown', (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -232,7 +208,6 @@ carousel.addEventListener('pointerleave', (event) => {
 });
 
 const timeline = document.querySelector('.timeline');
-const timelineRole = document.querySelector('.achievements-role');
 const timelineEvents = timeline.querySelector('.timeline-events');
 const timelineTrack = timeline.querySelector('.timeline-track');
 const timelinePath = timelineTrack.querySelector('path');
@@ -243,7 +218,6 @@ let route = [];
 let timelineFrame;
 
 function renderTimeline(item) {
-  timelineRole.textContent = item.name;
   const events = item.achievements.map(([year, title, description]) => {
     const event = timelineTemplate.content.firstElementChild.cloneNode(true);
     const time = event.querySelector('time');
