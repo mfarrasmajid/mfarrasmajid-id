@@ -67,6 +67,32 @@
         <button class="arrow next" type="button" aria-label="Peran berikutnya"><span aria-hidden="true">→</span></button>
       </div>
       <p class="carousel-caption">Geser untuk melihat peran lain <span aria-hidden="true">·</span> Durasi ilustratif</p>
+      <a class="timeline-link" href="#pencapaian">Lihat pencapaian <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="achievements" id="pencapaian" aria-labelledby="achievements-title">
+      <header class="achievements-header">
+        <h2 id="achievements-title">Jejak <em>Pencapaian</em></h2>
+        <p class="achievements-role"></p>
+        <p class="achievements-note">Tahun dan pencapaian masih berupa contoh.</p>
+      </header>
+      <div class="timeline">
+        <svg class="timeline-track" aria-hidden="true">
+          <path></path>
+          <circle class="timeline-pointer" r="4.5"></circle>
+        </svg>
+        <ol class="timeline-events" role="list"></ol>
+      </div>
+      <template id="timeline-event">
+        <li class="timeline-event">
+          <div class="timeline-copy">
+            <time></time>
+            <h3></h3>
+            <p></p>
+          </div>
+          <span class="timeline-node" aria-hidden="true"></span>
+        </li>
+      </template>
     </section>
   </main>
 
