@@ -48,12 +48,10 @@ copyrightYear.textContent = currentYear;
 
 const root = document.documentElement;
 const themeToggle = document.querySelector('.theme-toggle');
-const themeLabel = themeToggle.querySelector('.theme-label');
 
 function applyTheme(dark) {
   root.dataset.theme = dark ? 'dark' : 'light';
   themeToggle.setAttribute('aria-pressed', String(dark));
-  themeLabel.textContent = dark ? 'Mode terang' : 'Mode gelap';
 }
 
 applyTheme(root.dataset.theme === 'dark');
@@ -68,76 +66,102 @@ themeToggle.addEventListener('click', () => {
 
 const carousel = document.querySelector('.carousel');
 const slide = carousel.querySelector('.slide');
-const duration = slide.querySelector('.duration');
-const unit = slide.querySelector('.unit');
-const role = slide.querySelector('.role');
 const previous = carousel.querySelector('.neighbor-prev');
 const next = carousel.querySelector('.neighbor-next');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const previews = [-2, -1, 0, 1, 2].map(slot => {
+  const element = slide.cloneNode(true);
+  element.classList.add('slide-preview');
+  element.removeAttribute('aria-live');
+  element.removeAttribute('aria-atomic');
+  element.setAttribute('aria-hidden', 'true');
+  carousel.append(element);
+  return { element, slot };
+});
+carousel.classList.add('is-ready');
 
 let index = 0;
-let outgoing;
-let entrance;
+let offset = 0;
+let animationFrame;
+let slideDistance = 1;
 let gesture;
 
 function wrap(position) {
   return (position + roles.length) % roles.length;
 }
 
-function updateNeighbor(button, position, direction) {
-  const item = roles[wrap(position)];
-  button.querySelector('.neighbor-count').textContent = item.duration;
-  button.querySelector('.neighbor-unit').textContent = item.unit;
-  button.querySelector('.neighbor-role').textContent = item.name;
-  button.setAttribute('aria-label', `Peran ${direction}, ${item.name}`);
+function setSlide(element, item) {
+  element.querySelector('.duration').textContent = item.duration;
+  element.querySelector('.unit').textContent = `${item.unit} pengalaman`;
+  element.querySelector('.role').textContent = item.name;
+}
+
+function positionSlides(nextOffset) {
+  offset = nextOffset;
+  for (const { element, slot } of previews) {
+    const position = slot - offset;
+    const distance = Math.abs(position);
+    const focus = Math.max(0, 1 - distance);
+    const visibility = Math.max(0, 1 - Math.max(0, distance - 1));
+    element.style.setProperty('--slide-x', `${position * slideDistance}px`);
+    element.style.setProperty('--slide-scale', .36 + .64 * focus);
+    element.style.setProperty('--slide-blur', `${(1 - focus) * 3}px`);
+    element.style.setProperty('--slide-opacity', visibility * (.35 + .65 * focus));
+  }
+}
+
+function measureCarousel() {
+  slideDistance = (carousel.clientWidth + slide.offsetWidth) / 4;
+  positionSlides(offset);
 }
 
 function render() {
   const item = roles[index];
-  duration.textContent = item.duration;
-  unit.textContent = `${item.unit} pengalaman`;
-  role.textContent = item.name;
+  setSlide(slide, item);
+  for (const { element, slot } of previews) {
+    setSlide(element, roles[wrap(index + slot)]);
+  }
+  positionSlides(0);
+  previous.setAttribute('aria-label', `Peran sebelumnya, ${roles[wrap(index - 1)].name}`);
+  next.setAttribute('aria-label', `Peran berikutnya, ${roles[wrap(index + 1)].name}`);
   renderTimeline(item);
-  updateNeighbor(previous, index - 1, 'sebelumnya');
-  updateNeighbor(next, index + 1, 'berikutnya');
 }
 
-function clearDrag() {
-  carousel.classList.remove('is-dragging');
-  slide.style.removeProperty('--drag-x');
-  slide.style.removeProperty('--drag-scale');
-  slide.style.removeProperty('--drag-opacity');
+function settle(direction) {
+  if (animationFrame !== undefined) return;
+
+  function finish() {
+    animationFrame = undefined;
+    if (direction) {
+      index = wrap(index + direction);
+      render();
+    } else {
+      positionSlides(0);
+    }
+  }
+
+  if (reducedMotion.matches || offset === direction) {
+    finish();
+    return;
+  }
+
+  const from = offset;
+  const start = performance.now();
+  const duration = direction ? 360 : 220;
+  function animate(now) {
+    const progress = Math.max(0, Math.min((now - start) / duration, 1));
+    positionSlides(from + (direction - from) * (1 - (1 - progress) ** 3));
+    if (progress === 1) {
+      finish();
+    } else {
+      animationFrame = requestAnimationFrame(animate);
+    }
+  }
+  animationFrame = requestAnimationFrame(animate);
 }
 
 function step(direction) {
-  const target = wrap(index + direction);
-
-  outgoing?.remove();
-  entrance?.cancel();
-
-  if (!reducedMotion.matches) {
-    const style = getComputedStyle(slide);
-    const departing = slide.cloneNode(true);
-    departing.removeAttribute('aria-live');
-    departing.removeAttribute('aria-atomic');
-    departing.setAttribute('aria-hidden', 'true');
-    departing.classList.add('outgoing');
-    carousel.append(departing);
-    outgoing = departing;
-    departing.animate([
-      { transform: style.transform, opacity: style.opacity, filter: 'blur(0)' },
-      { transform: `translateX(${-direction * 90}px) scale(.83)`, opacity: 0, filter: 'blur(5px)' },
-    ], { duration: 260, easing: 'ease-out', fill: 'forwards' }).onfinish = () => departing.remove();
-
-    entrance = slide.animate([
-      { transform: `translateX(${direction * 72}px) scale(.88)`, opacity: 0, filter: 'blur(6px)' },
-      { transform: 'translateX(0) scale(1)', opacity: 1, filter: 'blur(0)' },
-    ], { duration: 390, easing: 'cubic-bezier(.2,.75,.25,1)' });
-  }
-
-  clearDrag();
-  index = target;
-  render();
+  if (!gesture?.horizontal) settle(direction);
 }
 
 previous.addEventListener('click', () => step(-1));
@@ -152,7 +176,7 @@ document.querySelector('.experience').addEventListener('keydown', (event) => {
 });
 
 carousel.addEventListener('pointerdown', (event) => {
-  if (!event.isPrimary || event.button !== 0) return;
+  if (!event.isPrimary || event.button !== 0 || animationFrame !== undefined) return;
   gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, horizontal: false };
 });
 
@@ -169,39 +193,29 @@ carousel.addEventListener('pointermove', (event) => {
     if (Math.abs(dx) < 10) return;
     gesture.horizontal = true;
     carousel.setPointerCapture(event.pointerId);
-    entrance?.cancel();
     carousel.classList.add('is-dragging');
   }
 
   if (reducedMotion.matches) return;
-  const progress = Math.min(Math.abs(dx) / 240, 1);
-  slide.style.setProperty('--drag-x', `${Math.sign(dx) * progress * 90}px`);
-  slide.style.setProperty('--drag-scale', String(1 - progress * .15));
-  slide.style.setProperty('--drag-opacity', String(1 - progress * .55));
+  positionSlides(Math.max(-1, Math.min(1, -dx / slideDistance)));
 });
 
 carousel.addEventListener('pointerup', (event) => {
   if (gesture?.id !== event.pointerId) return;
-  const dx = event.clientX - gesture.x;
-  if (gesture.horizontal && Math.abs(dx) >= 42) {
-    step(dx < 0 ? 1 : -1);
-  } else if (gesture.horizontal) {
-    if (!reducedMotion.matches) {
-      const style = getComputedStyle(slide);
-      slide.animate([
-        { transform: style.transform, opacity: style.opacity },
-        { transform: 'translateX(0) scale(1)', opacity: 1 },
-      ], { duration: 180, easing: 'ease-out' });
-    }
-    clearDrag();
-  }
+  const { horizontal, x } = gesture;
   gesture = undefined;
+  carousel.classList.remove('is-dragging');
+  if (horizontal) {
+    const dx = event.clientX - x;
+    settle(Math.abs(dx) >= 42 ? Math.sign(-dx) : 0);
+  }
 });
 
 function cancelGesture(event) {
   if (gesture?.id !== event.pointerId) return;
   gesture = undefined;
-  clearDrag();
+  carousel.classList.remove('is-dragging');
+  settle(0);
 }
 
 carousel.addEventListener('pointercancel', cancelGesture);
@@ -211,6 +225,9 @@ carousel.addEventListener('lostpointercapture', (event) => {
 carousel.addEventListener('pointerleave', (event) => {
   if (!gesture?.horizontal) cancelGesture(event);
 });
+
+new ResizeObserver(measureCarousel).observe(carousel);
+
 
 const timeline = document.querySelector('.timeline');
 const timelineEvents = timeline.querySelector('.timeline-events');
@@ -295,4 +312,5 @@ new ResizeObserver(layoutTimeline).observe(timelineEvents);
 window.addEventListener('scroll', requestTimelineUpdate, { passive: true });
 document.fonts.ready.then(layoutTimeline);
 
+measureCarousel();
 render();
