@@ -41,6 +41,11 @@ const roles = [
   },
 ];
 
+const copyrightYear = document.querySelector('#copyright-year');
+const currentYear = String(new Date().getFullYear());
+copyrightYear.dateTime = currentYear;
+copyrightYear.textContent = currentYear;
+
 const root = document.documentElement;
 const themeToggle = document.querySelector('.theme-toggle');
 const themeLabel = themeToggle.querySelector('.theme-label');

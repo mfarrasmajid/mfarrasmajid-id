@@ -1,6 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="30 30 2000 268">
-  <g fill="#171717" fill-rule="evenodd">
-    <path d="M36 293 75 230 189 219 221 194 210 179 103 186 66 134 153 64 322 35 287 92 153 107 133 139 240 133 282 194 193 266Z"/>
+  <defs>
+    <linearGradient id="symbol-color" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#e9a444"/>
+      <stop offset=".32" stop-color="#d68144"/>
+      <stop offset=".56" stop-color="#c92027"/>
+      <stop offset=".8" stop-color="#63297c"/>
+      <stop offset="1" stop-color="#a3528c"/>
+    </linearGradient>
+    <linearGradient id="wordmark-color" gradientUnits="userSpaceOnUse" x1="320" y1="0" x2="2025" y2="0">
+      <stop stop-color="#ce2027"/>
+      <stop offset=".25" stop-color="#6d277d"/>
+      <stop offset=".42" stop-color="#622c7d"/>
+      <stop offset=".66" stop-color="#d28a43"/>
+      <stop offset=".75" stop-color="#d28a43"/>
+      <stop offset="1" stop-color="#cc2127"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#wordmark-color)" fill-rule="evenodd">
+    <path fill="url(#symbol-color)" d="M36 293 75 230 189 219 221 194 210 179 103 186 66 134 153 64 322 35 287 92 153 107 133 139 240 133 282 194 193 266Z"/>
     <path d="M323 217 341 111Q343 103 351 103H376Q382 103 384 110L405 184 454 110Q458 103 465 103H491Q498 103 496 111L476 220Q474 227 468 227H442Q435 227 437 219L444 182 417 222Q414 227 408 227H387Q381 227 379 220L365 182 358 219Q356 227 349 227H329Q321 227 323 217Z"/>
     <path d="M501 218 521 111Q523 103 531 103H630Q637 103 636 111L632 130Q631 137 624 137H556L554 149H608Q615 149 614 156L610 175Q609 181 602 181H548L541 220Q539 227 532 227H508Q500 227 501 218Z"/>
     <path id="letter-a" d="M611 216 681 112Q687 103 697 103H711Q720 103 723 112L757 217Q760 227 751 227H723Q717 227 715 220L713 214H659L654 222Q651 227 645 227H616Q606 227 611 216ZM679 182H700L694 156Z"/>
