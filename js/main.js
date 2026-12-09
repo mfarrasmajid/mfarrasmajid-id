@@ -286,8 +286,9 @@ function updateTimelinePointer() {
   timelineFrame = undefined;
   const viewport = document.documentElement.clientHeight;
   const scrollRemaining = document.documentElement.scrollHeight - viewport - window.scrollY;
-  const readingLine = Math.max(viewport * .72, viewport - scrollRemaining);
   const { top } = timeline.getBoundingClientRect();
+  const timelineStart = top + window.scrollY;
+  const readingLine = Math.max(Math.min(viewport * .72, timelineStart), viewport - scrollRemaining);
   const y = Math.min(Math.max(readingLine - top, 0), route.at(-1).y);
   const endIndex = route.findIndex((point, position) => position > 0 && point.y >= y);
   const end = route[endIndex];

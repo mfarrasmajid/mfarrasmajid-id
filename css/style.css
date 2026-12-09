@@ -176,14 +176,14 @@ main { flex: 1; }
 @media (max-width: 650px) {
   .shell { width: calc(100% - 36px); }
   .header-inner { min-height: 66px; }
-  .intro { padding-block: 48px 30px; }
-  .intro p { max-width: 290px; }
+  .intro { padding-block: 36px 20px; }
+  .intro p { max-width: 290px; margin-top: 12px; }
   .carousel {
     grid-template-columns: minmax(0, 1fr) minmax(0, 3.4fr) minmax(0, 1fr);
-    min-height: 310px;
+    min-height: 0;
     margin-inline: -18px;
   }
-  .slide { padding-inline: 4px; }
+  .slide { padding: 8px 4px 16px; }
   .role { font-size: clamp(29px, 8.5vw, 49px); }
   .experience-duration { font-size: clamp(82px, 28vw, 168px); }
   .site-footer nav { gap: 13px; }
