@@ -190,7 +190,6 @@ main { flex: 1; }
 }
 
 .achievements { padding-bottom: clamp(60px, 16vh, 150px); }
-.achievements-note { margin: 20px 0 0; text-align: center; color: var(--muted); font-size: 12px; }
 
 .timeline {
   --timeline-gutter: clamp(110px, 21%, 194px);

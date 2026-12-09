@@ -1,42 +1,41 @@
 const roles = [
   {
-    name: 'Full Stack Developer', years: '04', months: '00',
+    name: 'Full Stack Developer', years: '08', months: '00',
     achievements: [
-      [2022, 'Aplikasi operasional internal', 'Membuat formulir digital dan dasbor untuk menggantikan rekap manual.'],
-      [2023, 'Integrasi frontend dan API', 'Menghubungkan antarmuka dengan layanan backend serta menambahkan validasi data.'],
-      [2025, 'Rilis fitur mandiri', 'Menyiapkan pengujian dan dokumentasi agar tim dapat merilis fitur dengan lebih percaya diri.'],
+      [2018, 'First Web Development Role', 'Built an employee attendance and overtime app for the company.'],
+      [2020, 'Refined Development Techniques', 'Used Laravel and the Metronic template to build MVC applications with synchronous and asynchronous processing, scheduled jobs, queues, and API requests.'],
+      [2023, 'Built My First Mobile App', 'Built a mobile app for the company using Flutter.'],
+      [2024, 'Reached the 30-App Milestone', 'Refined development practices and optimized and scaled applications that supported company business processes.'],
+      [2026, 'Acted as Lead Developer', 'Mentored and trained junior developers, reviewed code, and tested changes.'],
     ],
   },
   {
-    name: 'DevOps Engineer', years: '03', months: '05',
+    name: 'DevOps Engineer', years: '07', months: '00',
     achievements: [
-      [2023, 'Pipeline CI/CD pertama', 'Mengotomatisasi pengujian dan pengiriman aplikasi ke lingkungan staging.'],
-      [2024, 'Pemantauan layanan', 'Menyusun dasbor metrik dan notifikasi untuk mendeteksi gangguan lebih awal.'],
-      [2025, 'Prosedur rollback', 'Mendokumentasikan dan menguji langkah pemulihan setelah rilis bermasalah.'],
+      [2019, 'First Application Deployment', 'Deployed PHP applications to Linux.'],
+      [2021, 'Managed Linux Environments', 'Used Bash, installed dependencies, scheduled cron jobs, mounted storage, configured firewalls, managed DNS, and set up SSL on Linux.'],
+      [2023, 'Managed CI/CD Pipelines', 'Automated web application deployments with GitLab, Jenkins, and secrets management.'],
+      [2025, 'Monitored Server Metrics', 'Configured Kubernetes clusters and nodes to monitor CPU, RAM, storage, and network metrics using Prometheus, Loki, and Grafana.'],
     ],
   },
   {
     name: 'Data Platform Engineer', years: '02', months: '00',
     achievements: [
-      [2024, 'Ingesti data terjadwal', 'Menyatukan beberapa sumber data operasional dalam satu pipeline terjadwal.'],
-      [2025, 'Pemeriksaan kualitas data', 'Menambahkan pemeriksaan duplikasi dan kelengkapan sebelum data masuk ke laporan.'],
-      [2026, 'Dataset untuk analitik', 'Menyiapkan dataset terkurasi dengan definisi kolom yang dapat dipakai bersama.'],
+      [2024, 'Built the First Company Data Warehouse', 'Set up the first company data warehouse using Apache Airflow, ClickHouse, Kafka, Debezium, DBPeer, and PostgreSQL.'],
+      [2026, 'Refined Data Warehouse Engineering', 'Optimized Python code and managed pipelines with Laravel and PostgreSQL to create a reproducible pipeline for a new data warehouse.'],
     ],
   },
   {
-    name: 'Kubernetes Engineer', years: '01', months: '02',
+    name: 'Kubernetes Engineer', years: '01', months: '08',
     achievements: [
-      [2025, 'Migrasi layanan ke Kubernetes', 'Memindahkan layanan ke cluster dan menyiapkan pemeriksaan kesehatan aplikasi.'],
-      [2025, 'Konfigurasi lintas lingkungan', 'Merapikan konfigurasi agar perubahan staging dan produksi lebih mudah ditinjau.'],
-      [2026, 'Pengaturan kapasitas', 'Menyesuaikan permintaan sumber daya dan autoscaling berdasarkan beban layanan.'],
+      [2025, 'Learned Docker and Kubernetes', 'Took online training to learn the fundamentals of Docker, containers, and Kubernetes.'],
+      [2026, 'Built My First Kubernetes Environment', 'Built a Kubernetes environment for 500 users with Rancher (RKE2), Harbor, Longhorn, HAProxy, Keycloak, MySQL/PostgreSQL, Prometheus, Promtail, Loki, Grafana, and Kong API Gateway.'],
     ],
   },
   {
-    name: 'Business Analyst', years: '01', months: '06',
+    name: 'Business Analyst', years: '00', months: '03',
     achievements: [
-      [2024, 'Pemetaan proses bisnis', 'Mewawancarai pengguna dan mendokumentasikan alur kerja serta hambatannya.'],
-      [2025, 'Prioritas kebutuhan produk', 'Menyusun kebutuhan dan kriteria penerimaan bersama tim bisnis dan teknis.'],
-      [2025, 'Validasi bersama pengguna', 'Memfasilitasi uji penerimaan pengguna dan merangkum hasilnya untuk tim pengembang.'],
+      [2026, 'Acted as a Business Analyst', 'Oversaw development and launch of the BIPO HRIS application for 40,000 users.'],
     ],
   },
 ];
@@ -93,6 +92,8 @@ function wrap(position) {
 function setSlide(element, item) {
   element.querySelector('.duration-years').textContent = item.years;
   element.querySelector('.duration-months').textContent = item.months;
+  element.querySelector('.unit-years').textContent = item.years === '01' ? 'Year' : 'Years';
+  element.querySelector('.unit-months').textContent = item.months === '01' ? 'Month' : 'Months';
   element.querySelector('.role').textContent = item.name;
 }
 
@@ -122,8 +123,8 @@ function render() {
     setSlide(element, roles[wrap(index + slot)]);
   }
   positionSlides(0);
-  previous.setAttribute('aria-label', `Peran sebelumnya, ${roles[wrap(index - 1)].name}`);
-  next.setAttribute('aria-label', `Peran berikutnya, ${roles[wrap(index + 1)].name}`);
+  previous.setAttribute('aria-label', `Previous role, ${roles[wrap(index - 1)].name}`);
+  next.setAttribute('aria-label', `Next role, ${roles[wrap(index + 1)].name}`);
   renderTimeline(item);
 }
 
