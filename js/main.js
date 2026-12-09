@@ -1,9 +1,44 @@
 const roles = [
-  { name: 'Full Stack Developer', duration: '04', unit: 'Tahun' },
-  { name: 'DevOps Engineer', duration: '03', unit: 'Tahun' },
-  { name: 'Data Platform Engineer', duration: '02', unit: 'Tahun' },
-  { name: 'Kubernetes Engineer', duration: '14', unit: 'Bulan' },
-  { name: 'Business Analyst', duration: '18', unit: 'Bulan' },
+  {
+    name: 'Full Stack Developer', duration: '04', unit: 'Tahun',
+    achievements: [
+      [2022, 'Aplikasi operasional internal', 'Membuat formulir digital dan dasbor untuk menggantikan rekap manual.'],
+      [2023, 'Integrasi frontend dan API', 'Menghubungkan antarmuka dengan layanan backend serta menambahkan validasi data.'],
+      [2025, 'Rilis fitur mandiri', 'Menyiapkan pengujian dan dokumentasi agar tim dapat merilis fitur dengan lebih percaya diri.'],
+    ],
+  },
+  {
+    name: 'DevOps Engineer', duration: '03', unit: 'Tahun',
+    achievements: [
+      [2023, 'Pipeline CI/CD pertama', 'Mengotomatisasi pengujian dan pengiriman aplikasi ke lingkungan staging.'],
+      [2024, 'Pemantauan layanan', 'Menyusun dasbor metrik dan notifikasi untuk mendeteksi gangguan lebih awal.'],
+      [2025, 'Prosedur rollback', 'Mendokumentasikan dan menguji langkah pemulihan setelah rilis bermasalah.'],
+    ],
+  },
+  {
+    name: 'Data Platform Engineer', duration: '02', unit: 'Tahun',
+    achievements: [
+      [2024, 'Ingesti data terjadwal', 'Menyatukan beberapa sumber data operasional dalam satu pipeline terjadwal.'],
+      [2025, 'Pemeriksaan kualitas data', 'Menambahkan pemeriksaan duplikasi dan kelengkapan sebelum data masuk ke laporan.'],
+      [2026, 'Dataset untuk analitik', 'Menyiapkan dataset terkurasi dengan definisi kolom yang dapat dipakai bersama.'],
+    ],
+  },
+  {
+    name: 'Kubernetes Engineer', duration: '14', unit: 'Bulan',
+    achievements: [
+      [2025, 'Migrasi layanan ke Kubernetes', 'Memindahkan layanan ke cluster dan menyiapkan pemeriksaan kesehatan aplikasi.'],
+      [2025, 'Konfigurasi lintas lingkungan', 'Merapikan konfigurasi agar perubahan staging dan produksi lebih mudah ditinjau.'],
+      [2026, 'Pengaturan kapasitas', 'Menyesuaikan permintaan sumber daya dan autoscaling berdasarkan beban layanan.'],
+    ],
+  },
+  {
+    name: 'Business Analyst', duration: '18', unit: 'Bulan',
+    achievements: [
+      [2024, 'Pemetaan proses bisnis', 'Mewawancarai pengguna dan mendokumentasikan alur kerja serta hambatannya.'],
+      [2025, 'Prioritas kebutuhan produk', 'Menyusun kebutuhan dan kriteria penerimaan bersama tim bisnis dan teknis.'],
+      [2025, 'Validasi bersama pengguna', 'Memfasilitasi uji penerimaan pengguna dan merangkum hasilnya untuk tim pengembang.'],
+    ],
+  },
 ];
 
 const root = document.documentElement;
@@ -58,6 +93,7 @@ function render() {
   duration.textContent = item.duration;
   unit.textContent = `${item.unit} pengalaman`;
   role.textContent = item.name;
+  renderTimeline(item);
   updateNeighbor(previous, index - 1, 'sebelumnya');
   updateNeighbor(next, index + 1, 'berikutnya');
   indicators.forEach((button, position) => {
@@ -194,5 +230,90 @@ carousel.addEventListener('lostpointercapture', (event) => {
 carousel.addEventListener('pointerleave', (event) => {
   if (!gesture?.horizontal) cancelGesture(event);
 });
+
+const timeline = document.querySelector('.timeline');
+const timelineRole = document.querySelector('.achievements-role');
+const timelineEvents = timeline.querySelector('.timeline-events');
+const timelineTrack = timeline.querySelector('.timeline-track');
+const timelinePath = timelineTrack.querySelector('path');
+const timelinePointer = timelineTrack.querySelector('.timeline-pointer');
+const timelineTemplate = document.querySelector('#timeline-event');
+let milestones = [];
+let route = [];
+let timelineFrame;
+
+function renderTimeline(item) {
+  timelineRole.textContent = item.name;
+  const events = item.achievements.map(([year, title, description]) => {
+    const event = timelineTemplate.content.firstElementChild.cloneNode(true);
+    const time = event.querySelector('time');
+    time.dateTime = String(year);
+    time.textContent = year;
+    event.querySelector('h3').textContent = title;
+    event.querySelector('p').textContent = description;
+    return event;
+  });
+  timelineEvents.replaceChildren(...events);
+  milestones = events.map(event => ({ event, node: event.querySelector('.timeline-node') }));
+  layoutTimeline();
+}
+
+function layoutTimeline() {
+  const { width, height } = timeline.getBoundingClientRect();
+  const center = width / 2;
+  const bend = Math.min(width * .058, 54);
+  route = [{ x: center, y: 0 }];
+  milestones.forEach((milestone, index) => {
+    const { event, node } = milestone;
+    milestone.x = center + (index % 2 === 0 ? -bend : bend);
+    milestone.y = event.offsetTop + event.offsetHeight / 2;
+    node.style.left = `${milestone.x}px`;
+    node.style.top = `${milestone.y}px`;
+    route.push(milestone);
+  });
+  route.push({ x: center, y: height });
+
+  timelineTrack.setAttribute('viewBox', `0 0 ${width} ${height}`);
+  let path = `M ${center} 0`;
+  for (let position = 1; position < route.length; position++) {
+    const start = route[position - 1];
+    const end = route[position];
+    const third = (end.y - start.y) / 3;
+    path += ` C ${start.x} ${start.y + third}, ${end.x} ${end.y - third}, ${end.x} ${end.y}`;
+  }
+  timelinePath.setAttribute('d', path);
+  requestTimelineUpdate();
+}
+
+function updateTimelinePointer() {
+  timelineFrame = undefined;
+  const viewport = document.documentElement.clientHeight;
+  const scrollRemaining = document.documentElement.scrollHeight - viewport - window.scrollY;
+  const readingLine = Math.max(viewport * .72, viewport - scrollRemaining);
+  const { top } = timeline.getBoundingClientRect();
+  const y = Math.min(Math.max(readingLine - top, 0), route.at(-1).y);
+  const endIndex = route.findIndex((point, position) => position > 0 && point.y >= y);
+  const end = route[endIndex];
+  const start = route[endIndex - 1];
+  // Equal vertical intervals between control points make the curve linear in y.
+  const progress = (y - start.y) / (end.y - start.y || 1);
+  const x = start.x + (end.x - start.x) * progress ** 2 * (3 - 2 * progress);
+
+  timelinePointer.setAttribute('cx', x);
+  timelinePointer.setAttribute('cy', y);
+  timelinePointer.classList.toggle('is-visible', readingLine >= top);
+  for (const { event, y: milestoneY } of milestones) {
+    event.classList.toggle('is-reached', y >= milestoneY);
+    event.classList.toggle('is-near', Math.abs(y - milestoneY) <= 22);
+  }
+}
+
+function requestTimelineUpdate() {
+  timelineFrame ??= requestAnimationFrame(updateTimelinePointer);
+}
+
+new ResizeObserver(layoutTimeline).observe(timelineEvents);
+window.addEventListener('scroll', requestTimelineUpdate, { passive: true });
+document.fonts.ready.then(layoutTimeline);
 
 render();
