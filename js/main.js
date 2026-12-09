@@ -35,7 +35,7 @@ const roles = [
   {
     name: 'Business Analyst', years: '00', months: '08',
     achievements: [
-      [2022, 'Implementing SSDLC', 'Learned and implemented the Secure Development Life Cycle for software development.'],
+      [2022, 'Implementing SSDLC', 'Learned and implemented the Secure Software Development Life Cycle (SSDLC).'],
       [2026, 'Acted as a Business Analyst', 'Oversaw development and launch of the BIPO HRIS application for 40,000 users.'],
     ],
   },
