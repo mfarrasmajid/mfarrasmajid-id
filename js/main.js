@@ -19,7 +19,7 @@ const roles = [
     ],
   },
   {
-    name: 'Data Platform Engineer', years: '02', months: '00',
+    name: 'Data Platform Engineer', years: '03', months: '00',
     achievements: [
       [2024, 'Built the First Company Data Warehouse', 'Set up the first company data warehouse using Apache Airflow, ClickHouse, Kafka, Debezium, DBPeer, and PostgreSQL.'],
       [2026, 'Refined Data Warehouse Engineering', 'Optimized Python code and managed pipelines with Laravel and PostgreSQL to create a reproducible pipeline for a new data warehouse.'],
