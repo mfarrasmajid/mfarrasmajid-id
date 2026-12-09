@@ -1,398 +1,198 @@
-/* ============================================
-   M. Farras Majid - Portfolio JavaScript
-   ============================================ */
+const roles = [
+  { name: 'Full Stack Developer', duration: '04', unit: 'Tahun' },
+  { name: 'DevOps Engineer', duration: '03', unit: 'Tahun' },
+  { name: 'Data Platform Engineer', duration: '02', unit: 'Tahun' },
+  { name: 'Kubernetes Engineer', duration: '14', unit: 'Bulan' },
+  { name: 'Business Analyst', duration: '18', unit: 'Bulan' },
+];
 
-document.addEventListener('DOMContentLoaded', () => {
+const root = document.documentElement;
+const themeToggle = document.querySelector('.theme-toggle');
+const themeLabel = themeToggle.querySelector('.theme-label');
 
-  // ---------- Loader ----------
-  const loader = document.getElementById('loader');
-  if (loader) {
-    window.addEventListener('load', () => {
-      setTimeout(() => {
-        loader.classList.add('hidden');
-      }, 500);
-    });
-    // Fallback: hide loader after 3s
-    setTimeout(() => {
-      loader.classList.add('hidden');
-    }, 3000);
-  }
-
-  // ---------- Navbar Scroll Effect ----------
-  const navbar = document.getElementById('navbar');
-  const backToTop = document.getElementById('backToTop');
-
-  function handleScroll() {
-    const scrollY = window.scrollY;
-
-    // Navbar
-    if (navbar && !navbar.classList.contains('scrolled')) {
-      if (scrollY > 50) {
-        navbar.classList.add('scrolled');
-      }
-    } else if (navbar && !document.querySelector('.page-header') && !document.querySelector('.error-page')) {
-      if (scrollY <= 50) {
-        navbar.classList.remove('scrolled');
-      }
-    }
-
-    // Back to top button
-    if (backToTop) {
-      if (scrollY > 400) {
-        backToTop.classList.add('visible');
-      } else {
-        backToTop.classList.remove('visible');
-      }
-    }
-  }
-
-  window.addEventListener('scroll', handleScroll);
-  handleScroll();
-
-  // Back to top click
-  if (backToTop) {
-    backToTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-
-  // ---------- Mobile Navigation ----------
-  const navToggle = document.getElementById('navToggle');
-  const navLinks = document.getElementById('navLinks');
-
-  if (navToggle && navLinks) {
-    navToggle.addEventListener('click', () => {
-      navToggle.classList.toggle('active');
-      navLinks.classList.toggle('active');
-    });
-
-    // Close menu when clicking a link
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        navToggle.classList.remove('active');
-        navLinks.classList.remove('active');
-      });
-    });
-
-    // Close menu on outside click
-    document.addEventListener('click', (e) => {
-      if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
-        navToggle.classList.remove('active');
-        navLinks.classList.remove('active');
-      }
-    });
-  }
-
-  // ---------- Active Nav Link Highlight ----------
-  const sections = document.querySelectorAll('section[id]');
-
-  function highlightNavLink() {
-    const scrollY = window.scrollY + 100;
-
-    sections.forEach(section => {
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-      const id = section.getAttribute('id');
-
-      if (scrollY >= top && scrollY < top + height) {
-        document.querySelectorAll('.nav-links a').forEach(link => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          }
-        });
-      }
-    });
-  }
-
-  if (sections.length > 0) {
-    window.addEventListener('scroll', highlightNavLink);
-  }
-
-  // ---------- Typing Effect ----------
-  const typingElement = document.getElementById('typingText');
-  if (typingElement) {
-    const roles = [
-      'Web Developer',
-      'Data Engineer',
-      'DevOps Engineer',
-      'Full-Stack Developer',
-      'Cloud Architect'
-    ];
-    let roleIndex = 0;
-    let charIndex = 0;
-    let isDeleting = false;
-    let typingSpeed = 100;
-
-    function typeText() {
-      const currentRole = roles[roleIndex];
-
-      if (isDeleting) {
-        typingElement.textContent = currentRole.substring(0, charIndex - 1);
-        charIndex--;
-        typingSpeed = 50;
-      } else {
-        typingElement.textContent = currentRole.substring(0, charIndex + 1);
-        charIndex++;
-        typingSpeed = 100;
-      }
-
-      if (!isDeleting && charIndex === currentRole.length) {
-        typingSpeed = 2000; // Pause at end
-        isDeleting = true;
-      } else if (isDeleting && charIndex === 0) {
-        isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
-        typingSpeed = 500; // Pause before next word
-      }
-
-      setTimeout(typeText, typingSpeed);
-    }
-
-    typeText();
-  }
-
-  // ---------- Scroll Animations (Intersection Observer) ----------
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-
-        // Animate skill bars when skill section is visible
-        if (entry.target.closest('#skills') || entry.target.classList.contains('skill-category')) {
-          animateSkillBars(entry.target);
-        }
-
-        observer.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
-
-  document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => {
-    observer.observe(el);
-  });
-
-  // ---------- Skill Bar Animation ----------
-  function animateSkillBars(container) {
-    const bars = container.querySelectorAll('.skill-progress');
-    bars.forEach(bar => {
-      const targetWidth = bar.style.getPropertyValue('--target-width');
-      if (targetWidth) {
-        setTimeout(() => {
-          bar.style.width = targetWidth;
-          bar.classList.add('animated');
-        }, 200);
-      }
-    });
-  }
-
-  // ---------- Project Filter ----------
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
-  const blogCards = document.querySelectorAll('.blog-card[data-category]');
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      // Update active filter
-      const parent = btn.closest('.projects-filter');
-      parent.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const filter = btn.getAttribute('data-filter');
-
-      // Filter project cards
-      const cards = document.querySelectorAll('.project-card[data-category], .blog-card[data-category]');
-      cards.forEach(card => {
-        if (filter === 'all' || card.getAttribute('data-category') === filter) {
-          card.style.display = '';
-          card.style.animation = 'fadeInUp 0.5s ease forwards';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    });
-  });
-
-  // Add fadeInUp keyframes dynamically
-  if (!document.querySelector('#dynamic-animations')) {
-    const style = document.createElement('style');
-    style.id = 'dynamic-animations';
-    style.textContent = `
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-    `;
-    document.head.appendChild(style);
-  }
-
-  // ---------- Contact Form Validation ----------
-  const contactForm = document.getElementById('contactForm');
-  const formMessage = document.getElementById('formMessage');
-
-  if (contactForm) {
-    contactForm.addEventListener('submit', function(e) {
-      const name = document.getElementById('name');
-      const email = document.getElementById('email');
-      const subject = document.getElementById('subject');
-      const message = document.getElementById('message');
-
-      // Basic validation
-      if (!name.value.trim() || !email.value.trim() || !subject.value || !message.value.trim()) {
-        e.preventDefault();
-        showFormMessage('Mohon lengkapi semua field yang wajib (*)', 'error');
-        return;
-      }
-
-      // Email validation
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(email.value)) {
-        e.preventDefault();
-        showFormMessage('Format email tidak valid', 'error');
-        return;
-      }
-
-      // Show loading state
-      const submitBtn = document.getElementById('submitBtn');
-      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
-      submitBtn.disabled = true;
-    });
-  }
-
-  function showFormMessage(text, type) {
-    if (formMessage) {
-      formMessage.textContent = text;
-      formMessage.className = `form-message ${type}`;
-      setTimeout(() => {
-        formMessage.className = 'form-message';
-      }, 5000);
-    }
-  }
-
-  // ---------- Smooth Scroll for Anchor Links ----------
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-      const href = this.getAttribute('href');
-      if (href === '#') return;
-
-      const target = document.querySelector(href);
-      if (target) {
-        e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
-
-  // ---------- Counter Animation ----------
-  const counters = document.querySelectorAll('.stat-item h3');
-
-  function animateCounter(el) {
-    const text = el.textContent;
-    const match = text.match(/(\d+)/);
-    if (!match) return;
-
-    const target = parseInt(match[1]);
-    const suffix = text.replace(match[1], '');
-    const duration = 2000;
-    const step = target / (duration / 16);
-    let current = 0;
-
-    function update() {
-      current += step;
-      if (current >= target) {
-        el.textContent = target + suffix;
-        return;
-      }
-      el.textContent = Math.floor(current) + suffix;
-      requestAnimationFrame(update);
-    }
-
-    update();
-  }
-
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animateCounter(entry.target);
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.5 });
-
-  counters.forEach(counter => counterObserver.observe(counter));
-
-  // ---------- Image Lazy Load Placeholder ----------
-  document.querySelectorAll('img').forEach(img => {
-    img.addEventListener('error', function() {
-      // Create SVG placeholder for missing images
-      const width = this.width || 400;
-      const height = this.height || 300;
-      const text = this.alt || 'Image';
-      this.src = `data:image/svg+xml,${encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
-          <rect fill="#1a1a1a" width="${width}" height="${height}"/>
-          <rect fill="#e63946" x="${width/2-30}" y="${height/2-30}" width="60" height="60" rx="12" opacity="0.3"/>
-          <text fill="#6c6c6c" font-family="Inter,sans-serif" font-size="14" text-anchor="middle" x="${width/2}" y="${height/2+45}">${text.substring(0, 30)}</text>
-          <text fill="#e63946" font-family="Inter,sans-serif" font-size="24" text-anchor="middle" x="${width/2}" y="${height/2+5}">📷</text>
-        </svg>
-      `)}`;
-      this.style.objectFit = 'cover';
-    });
-  });
-
-  // ---------- Keyboard Navigation ----------
-  document.addEventListener('keydown', (e) => {
-    // ESC to close mobile menu
-    if (e.key === 'Escape' && navLinks && navLinks.classList.contains('active')) {
-      navToggle.classList.remove('active');
-      navLinks.classList.remove('active');
-    }
-  });
-
-  // ---------- Prefers Reduced Motion ----------
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  if (prefersReducedMotion.matches) {
-    document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => {
-      el.classList.add('visible');
-    });
-  }
-
-  console.log('%c🚀 M. Farras Majid Portfolio', 'color: #e63946; font-size: 18px; font-weight: bold;');
-  console.log('%cBuilt with ❤️ using vanilla HTML, CSS & JavaScript', 'color: #b0b0b0; font-size: 12px;');
-
-});
-
-// ---------- Lightbox ----------
-function openLightbox(src, caption) {
-  const overlay = document.getElementById('lightboxOverlay');
-  const img = document.getElementById('lightboxImg');
-  const cap = document.getElementById('lightboxCaption');
-  if (!overlay || !img) return;
-  img.src = src;
-  if (cap) cap.textContent = caption || '';
-  overlay.classList.add('active');
-  document.body.style.overflow = 'hidden';
+function applyTheme(dark) {
+  root.dataset.theme = dark ? 'dark' : 'light';
+  themeToggle.setAttribute('aria-pressed', String(dark));
+  themeLabel.textContent = dark ? 'Mode terang' : 'Mode gelap';
 }
 
-function closeLightbox() {
-  const overlay = document.getElementById('lightboxOverlay');
-  if (!overlay) return;
-  overlay.classList.remove('active');
-  document.body.style.overflow = '';
+applyTheme(root.dataset.theme === 'dark');
+
+themeToggle.addEventListener('click', () => {
+  const dark = root.dataset.theme !== 'dark';
+  applyTheme(dark);
+  try {
+    localStorage.setItem('portfolio-theme', root.dataset.theme);
+  } catch {}
+});
+
+const carousel = document.querySelector('.carousel');
+const slide = carousel.querySelector('.slide');
+const duration = slide.querySelector('.duration');
+const unit = slide.querySelector('.unit');
+const role = slide.querySelector('.role');
+const previous = carousel.querySelector('.neighbor-prev');
+const next = carousel.querySelector('.neighbor-next');
+const indicators = [...document.querySelectorAll('.indicators button')];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+let index = 0;
+let outgoing;
+let entrance;
+let gesture;
+
+function wrap(position) {
+  return (position + roles.length) % roles.length;
 }
 
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closeLightbox();
+function updateNeighbor(button, position, direction) {
+  const item = roles[wrap(position)];
+  button.querySelector('.neighbor-count').textContent = item.duration;
+  button.querySelector('.neighbor-unit').textContent = item.unit;
+  button.querySelector('.neighbor-role').textContent = item.name;
+  button.setAttribute('aria-label', `Peran ${direction}, ${item.name}`);
+}
+
+function render() {
+  const item = roles[index];
+  duration.textContent = item.duration;
+  unit.textContent = `${item.unit} pengalaman`;
+  role.textContent = item.name;
+  updateNeighbor(previous, index - 1, 'sebelumnya');
+  updateNeighbor(next, index + 1, 'berikutnya');
+  indicators.forEach((button, position) => {
+    if (position === index) {
+      button.setAttribute('aria-current', 'true');
+    } else {
+      button.removeAttribute('aria-current');
+    }
+  });
+}
+
+function clearDrag() {
+  carousel.classList.remove('is-dragging');
+  slide.style.removeProperty('--drag-x');
+  slide.style.removeProperty('--drag-scale');
+  slide.style.removeProperty('--drag-opacity');
+}
+
+function select(position, direction) {
+  const target = wrap(position);
+  if (target === index) return;
+
+  outgoing?.remove();
+  entrance?.cancel();
+
+  if (!reducedMotion.matches) {
+    const style = getComputedStyle(slide);
+    const departing = slide.cloneNode(true);
+    departing.removeAttribute('aria-live');
+    departing.removeAttribute('aria-atomic');
+    departing.setAttribute('aria-hidden', 'true');
+    departing.classList.add('outgoing');
+    carousel.append(departing);
+    outgoing = departing;
+    departing.animate([
+      { transform: style.transform, opacity: style.opacity },
+      { transform: `translateX(${-direction * 90}px) scale(.83)`, opacity: 0 },
+    ], { duration: 260, easing: 'ease-out', fill: 'forwards' }).onfinish = () => departing.remove();
+
+    entrance = slide.animate([
+      { transform: `translateX(${direction * 72}px) scale(.88)`, opacity: 0 },
+      { transform: 'translateX(0) scale(1)', opacity: 1 },
+    ], { duration: 390, easing: 'cubic-bezier(.2,.75,.25,1)' });
+  }
+
+  clearDrag();
+  index = target;
+  render();
+}
+
+function step(direction) {
+  select(index + direction, direction);
+}
+
+for (const button of [previous, document.querySelector('.previous')]) {
+  button.addEventListener('click', () => step(-1));
+}
+for (const button of [next, document.querySelector('.next')]) {
+  button.addEventListener('click', () => step(1));
+}
+
+indicators.forEach((button, position) => {
+  button.addEventListener('click', () => {
+    const forward = wrap(position - index);
+    select(position, forward <= roles.length / 2 ? 1 : -1);
+  });
 });
+
+document.querySelector('.experience').addEventListener('keydown', (event) => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    step(event.key === 'ArrowLeft' ? -1 : 1);
+  }
+});
+
+carousel.addEventListener('pointerdown', (event) => {
+  if (!event.isPrimary || event.button !== 0) return;
+  gesture = { id: event.pointerId, x: event.clientX, y: event.clientY, horizontal: false };
+});
+
+carousel.addEventListener('pointermove', (event) => {
+  if (gesture?.id !== event.pointerId) return;
+  const dx = event.clientX - gesture.x;
+  const dy = event.clientY - gesture.y;
+
+  if (!gesture.horizontal) {
+    if (Math.abs(dy) >= 10 && Math.abs(dy) > Math.abs(dx)) {
+      gesture = undefined;
+      return;
+    }
+    if (Math.abs(dx) < 10) return;
+    gesture.horizontal = true;
+    carousel.setPointerCapture(event.pointerId);
+    entrance?.cancel();
+    carousel.classList.add('is-dragging');
+  }
+
+  if (reducedMotion.matches) return;
+  const progress = Math.min(Math.abs(dx) / 240, 1);
+  slide.style.setProperty('--drag-x', `${Math.sign(dx) * progress * 90}px`);
+  slide.style.setProperty('--drag-scale', String(1 - progress * .15));
+  slide.style.setProperty('--drag-opacity', String(1 - progress * .55));
+});
+
+carousel.addEventListener('pointerup', (event) => {
+  if (gesture?.id !== event.pointerId) return;
+  const dx = event.clientX - gesture.x;
+  if (gesture.horizontal && Math.abs(dx) >= 42) {
+    step(dx < 0 ? 1 : -1);
+  } else if (gesture.horizontal) {
+    if (!reducedMotion.matches) {
+      const style = getComputedStyle(slide);
+      slide.animate([
+        { transform: style.transform, opacity: style.opacity },
+        { transform: 'translateX(0) scale(1)', opacity: 1 },
+      ], { duration: 180, easing: 'ease-out' });
+    }
+    clearDrag();
+  }
+  gesture = undefined;
+});
+
+function cancelGesture(event) {
+  if (gesture?.id !== event.pointerId) return;
+  gesture = undefined;
+  clearDrag();
+}
+
+carousel.addEventListener('pointercancel', cancelGesture);
+carousel.addEventListener('lostpointercapture', (event) => {
+  if (event.target === carousel) cancelGesture(event);
+});
+carousel.addEventListener('pointerleave', (event) => {
+  if (!gesture?.horizontal) cancelGesture(event);
+});
+
+render();
