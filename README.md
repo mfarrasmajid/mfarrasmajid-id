@@ -1,11 +1,11 @@
-# Portofolio M Farras Majid
+# M Farras Majid’s Portfolio
 
-Portofolio satu halaman dengan carousel pengalaman. Geser dengan jari atau mouse, klik preview di kiri atau kanan, atau gunakan tombol panah pada keyboard. Durasi di `js/main.js` adalah contoh yang bisa diganti. Mode gelap atau terang disimpan di browser.
+A single-page portfolio with a carousel of professional roles and an achievement timeline for each role. Swipe or drag the carousel, click a side preview, or use the arrow keys. The site remembers the selected theme in the browser. Role durations and achievements are defined in `js/main.js`.
 
-## Buka dan deploy
+## Open and deploy
 
-- Buka `index.html` langsung di browser untuk melihat situs.
-- Unggah isi repositori ke direktori publik hosting statis. Pertahankan struktur folder `css/`, `js/`, `images/`, dan `fonts/`.
-- Untuk GitHub Pages, buka **Settings → Pages**, pilih **Deploy from a branch**, lalu pilih branch situs dan **/(root)**. File `.nojekyll` membuat GitHub Pages menyajikan file statis secara langsung.
+- Open `index.html` in a browser to view the site.
+- Upload the repository contents to the public directory of any static hosting provider. Keep the `css/`, `js/`, `images/`, and `fonts/` directories intact.
+- For GitHub Pages, go to **Settings → Pages**, choose **Deploy from a branch**, then select the desired branch and **/(root)**. The `.nojekyll` file tells GitHub Pages to serve the files directly.
 
-HTML, CSS, JavaScript, font, dan logo disajikan langsung sebagai file statis. Semua aset tampilan tersedia di repositori. Instrument Serif didistribusikan dengan lisensi SIL Open Font License di `fonts/OFL.txt`.
+The repository includes all assets used by the site. Instrument Serif is distributed under the SIL Open Font License in `fonts/OFL.txt`.
