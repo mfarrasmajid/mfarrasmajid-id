@@ -1,580 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="M. Farras Majid - Web Developer, Data Engineer & DevOps Engineer. Portfolio profesional yang menampilkan proyek, skill, dan pengalaman.">
-  <meta name="keywords" content="M. Farras Majid, Web Developer, Data Engineer, DevOps Engineer, Portfolio, Full Stack Developer, Indonesia">
-  <meta name="author" content="M. Farras Majid">
-  <meta name="robots" content="index, follow">
-
-  <!-- Open Graph / Social Media -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="M. Farras Majid - Web Developer | Data Engineer | DevOps Engineer">
-  <meta property="og:description" content="Portfolio profesional M. Farras Majid. Web Developer, Data Engineer & DevOps Engineer.">
-  <meta property="og:image" content="images/og-image.jpg">
-  <meta property="og:url" content="https://mfarrasmajid.id">
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="M. Farras Majid - Portfolio">
-  <meta name="twitter:description" content="Web Developer, Data Engineer & DevOps Engineer.">
-
-  <title>M. Farras Majid | Web Developer &bull; Data Engineer &bull; DevOps Engineer</title>
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="images/icon-shadalkane.png">
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <!-- Main CSS -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Portofolio M. Farras Majid. Jelajahi pengalaman lintas pengembangan software, data, dan infrastruktur.">
+  <title>M. Farras Majid — Portofolio</title>
+  <link rel="icon" href="images/icon-shadalkane-white.png">
   <link rel="stylesheet" href="css/style.css">
-
-  <!-- Schema.org Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "M. Farras Majid",
-    "jobTitle": ["Web Developer", "Data Engineer", "DevOps Engineer"],
-    "url": "https://mfarrasmajid.id",
-    "sameAs": [
-      "https://linkedin.com/in/m-farras-majid",
-      "https://github.com/mfarrasmajid"
-    ]
-  }
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {}
   </script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- Loader -->
-  <div class="loader" id="loader">
-    <div class="loader-spinner"></div>
-  </div>
-
-  <!-- Background Decoration -->
-  <div class="bg-decoration">
-    <div class="circle circle-1"></div>
-    <div class="circle circle-2"></div>
-    <div class="circle circle-3"></div>
-  </div>
-
-  <!-- Navigation -->
-  <nav class="navbar" id="navbar">
-    <div class="container">
-      <a href="index.html" class="nav-logo">Farras<span>.</span></a>
-      <div class="nav-links" id="navLinks">
-        <a href="#home" class="active">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#blog">Blog</a>
-        <a href="contact.html">Contact</a>
-        <a href="contact.html" class="nav-hire-btn">🚀 Hire Me</a>
-      </div>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="M. Farras Majid, beranda">
+        <img src="images/icon-shadalkane-white.png" width="34" height="32" alt="">
+        <span>M. Farras Majid</span>
+      </a>
+      <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Mode gelap">
+        <span class="theme-icon" aria-hidden="true"></span>
+        <span class="theme-label" aria-hidden="true">Mode gelap</span>
       </button>
     </div>
-  </nav>
+  </header>
 
-  <!-- ==================== HERO SECTION ==================== -->
-  <section class="hero" id="home">
-    <div class="container">
-      <div class="hero-content fade-in">
-        <div class="hero-badge">
-          <span class="dot"></span>
-          Available for freelance work
-        </div>
-        <h1>Hi, I'm <span>M. Farras</span><br>Majid</h1>
-        <p class="hero-roles">
-          <span class="typing-text" id="typingText"></span>
-        </p>
-        <p class="hero-desc">
-          Seorang profesional yang berpengalaman dalam membangun website modern, 
-          mengelola data pipeline, dan mengotomasi infrastruktur. Siap membantu 
-          mewujudkan solusi digital terbaik untuk bisnis Anda.
-        </p>
-        <div class="hero-btns">
-          <a href="contact.html" class="btn-primary">
-            <i class="fas fa-paper-plane"></i> Hire Me
-          </a>
-          <a href="#projects" class="btn-outline">
-            <i class="fas fa-eye"></i> Lihat Portfolio
-          </a>
-        </div>
-        <div class="hero-stats">
-          <div class="stat-item">
-            <h3>50+</h3>
-            <p>Projects</p>
-          </div>
-          <div class="stat-item">
-            <h3>30+</h3>
-            <p>Clients</p>
-          </div>
-          <div class="stat-item">
-            <h3>8+</h3>
-            <p>Years Exp</p>
-          </div>
-        </div>
-      </div>
-      <div class="hero-image fade-in-right">
-        <div class="hero-image-wrapper">
-          <img src="images/farras-majid.jpg" alt="M. Farras Majid - Web Developer, Data Engineer, DevOps Engineer" loading="eager">
-          <div class="hero-floating-card glass card-1">
-            <i class="fas fa-code"></i> Web Developer
-          </div>
-          <div class="hero-floating-card glass card-2">
-            <i class="fas fa-database"></i> Data Engineer
-          </div>
-        </div>
-      </div>
+  <main class="shell">
+    <div class="intro">
+      <h1>Pengalaman <em>Profesional</em></h1>
+      <p>Perjalanan saya di pengembangan software, data, dan infrastruktur.</p>
     </div>
-  </section>
 
-  <!-- ==================== ABOUT SECTION ==================== -->
-  <section id="about">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-tag">About Me</span>
-        <h2 class="section-title">Mengenal Lebih Dekat <span>Tentang Saya</span></h2>
-        <p class="section-desc">Berpengalaman dalam membangun solusi digital end-to-end, dari frontend hingga infrastruktur cloud.</p>
+    <section class="experience" aria-label="Pengalaman berdasarkan peran">
+      <div class="carousel" tabindex="0" aria-label="Geser atau gunakan tombol panah untuk mengganti peran">
+        <button class="neighbor neighbor-prev" type="button">
+          <span class="neighbor-count">18</span>
+          <span class="neighbor-unit">Bulan</span>
+          <span class="neighbor-role">Business Analyst</span>
+        </button>
+        <div class="slide" aria-live="polite" aria-atomic="true">
+          <span class="duration">04</span>
+          <span class="unit">Tahun pengalaman</span>
+          <h2 class="role">Full Stack Developer</h2>
+        </div>
+        <button class="neighbor neighbor-next" type="button">
+          <span class="neighbor-count">03</span>
+          <span class="neighbor-unit">Tahun</span>
+          <span class="neighbor-role">DevOps Engineer</span>
+        </button>
       </div>
-      <div class="about-grid">
-        <div class="about-image fade-in-left">
-          <img src="images/about.jpg" alt="M. Farras Majid working">
-          <div class="experience-badge glass">
-            <h3>8+</h3>
-            <p>Tahun Pengalaman</p>
-          </div>
+      <div class="carousel-controls">
+        <button class="arrow previous" type="button" aria-label="Peran sebelumnya"><span aria-hidden="true">←</span></button>
+        <div class="indicators" role="group" aria-label="Pilih peran">
+          <button type="button" aria-label="Full Stack Developer" aria-current="true"></button>
+          <button type="button" aria-label="DevOps Engineer"></button>
+          <button type="button" aria-label="Data Platform Engineer"></button>
+          <button type="button" aria-label="Kubernetes Engineer"></button>
+          <button type="button" aria-label="Business Analyst"></button>
         </div>
-        <div class="about-content fade-in-right">
-          <h3>Web Developer, <span>Data Engineer</span> & DevOps Engineer</h3>
-          <p>
-            Saya adalah seorang profesional IT yang menguasai tiga bidang utama: 
-            web development, data engineering, dan DevOps. Dengan pengalaman lebih dari 8 tahun, 
-            saya telah membantu berbagai perusahaan dan klien dalam membangun aplikasi web modern, 
-            merancang data pipeline yang efisien, dan mengimplementasikan praktik CI/CD yang handal.
-          </p>
-          <p>
-            Saya percaya bahwa teknologi terbaik adalah yang mampu memberikan dampak nyata 
-            bagi bisnis. Oleh karena itu, saya selalu berusaha memberikan solusi yang tidak 
-            hanya canggih secara teknis, namun juga praktis dan scalable.
-          </p>
-          <div class="about-info">
-            <div class="about-info-item glass-sm">
-              <i class="fas fa-user"></i>
-              <div>
-                <span class="info-label">Nama</span>
-                <span class="info-value">M. Farras Majid</span>
-              </div>
-            </div>
-            <div class="about-info-item glass-sm">
-              <i class="fas fa-envelope"></i>
-              <div>
-                <span class="info-label">Email</span>
-                <span class="info-value">muhammad.farras@mitratel.co.id</span>
-              </div>
-            </div>
-            <div class="about-info-item glass-sm">
-              <i class="fas fa-map-marker-alt"></i>
-              <div>
-                <span class="info-label">Lokasi</span>
-                <span class="info-value">Indonesia</span>
-              </div>
-            </div>
-            <div class="about-info-item glass-sm">
-              <i class="fas fa-briefcase"></i>
-              <div>
-                <span class="info-label">Status</span>
-                <span class="info-value">Available</span>
-              </div>
-            </div>
-          </div>
-          <a href="contact.html" class="btn-primary">
-            <i class="fas fa-paper-plane"></i> Hubungi Saya
-          </a>
-        </div>
+        <button class="arrow next" type="button" aria-label="Peran berikutnya"><span aria-hidden="true">→</span></button>
       </div>
-    </div>
-  </section>
+      <p class="carousel-caption">Geser untuk melihat peran lain <span aria-hidden="true">·</span> Durasi ilustratif</p>
+    </section>
+  </main>
 
-  <!-- ==================== SKILLS SECTION ==================== -->
-  <section id="skills">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-tag">My Skills</span>
-        <h2 class="section-title">Keahlian & <span>Teknologi</span></h2>
-        <p class="section-desc">Stack teknologi yang saya kuasai untuk membangun solusi digital terbaik.</p>
-      </div>
-      <div class="skills-grid">
-        <!-- Web Development -->
-        <div class="skill-category glass fade-in">
-          <div class="skill-category-icon">
-            <i class="fas fa-code"></i>
-          </div>
-          <h3>Web Development</h3>
-          <div class="skill-list">
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <i class="fas fa-check-circle"></i>
-                <span>HTML / CSS / JS</span>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <i class="fas fa-check-circle"></i>
-                <span>PHP / Laravel</span>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <i class="fas fa-check-circle"></i>
-                <span>Flutter</span>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <i class="fas fa-check-circle"></i>
-                <span>Python</span>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <i class="fas fa-check-circle"></i>
-                <span>React Native</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Data Engineering -->
-        <div class="skill-category glass fade-in">
-          <div class="skill-category-icon">
-            <i class="fas fa-database"></i>
-          </div>
-          <h3>Data Engineering</h3>
-          <div class="skill-list">
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <i class="fas fa-check-circle"></i>
-                <span>Apache Airflow</span>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <i class="fas fa-check-circle"></i>
-                <span>ClickHouse</span>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <i class="fas fa-check-circle"></i>
-                <span>PostgreSQL / MySQL / MariaDB</span>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <i class="fas fa-check-circle"></i>
-                <span>SAP CDC</span>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <i class="fas fa-check-circle"></i>
-                <span>REST API</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- DevOps -->
-        <div class="skill-category glass fade-in">
-          <div class="skill-category-icon">
-            <i class="fas fa-infinity"></i>
-          </div>
-          <h3>DevOps Engineering</h3>
-          <div class="skill-list">
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <i class="fas fa-check-circle"></i>
-                <span>Docker / K8s</span>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <i class="fas fa-check-circle"></i>
-                <span>Rancher Kubernetes</span>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <i class="fas fa-check-circle"></i>
-                <span>GitHub / GitLab</span>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <i class="fas fa-check-circle"></i>
-                <span>CI/CD Pipeline</span>
-              </div>
-            </div>
-            <div class="skill-item">
-              <div class="skill-item-info">
-                <i class="fas fa-check-circle"></i>
-                <span>Linux RedHat</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== PROJECTS SECTION ==================== -->
-  <section id="projects">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-tag">My Work</span>
-        <h2 class="section-title">Proyek <span>Terbaru</span></h2>
-        <p class="section-desc">Beberapa proyek terbaik yang telah saya kerjakan untuk berbagai klien dan kebutuhan.</p>
-      </div>
-
-      <div class="projects-grid">
-        <!-- Project 1 -->
-        <div class="project-card glass fade-in" data-category="data">
-          <div class="project-thumb" onclick="openLightbox('images/projects/work-1.jpg', 'DWH Pipeline Manager')">
-            <img src="images/projects/work-1.jpg" alt="DWH Pipeline Manager">
-            <div class="project-overlay">
-              <span class="overlay-zoom" aria-label="Zoom gambar"><i class="fas fa-search-plus"></i></span>
-            </div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags">
-              <span>Data Engineering</span>
-              <span>Airflow</span>
-              <span>ClickHouse</span>
-            </div>
-            <h3>DWH Pipeline Manager</h3>
-            <p>Platform manajemen pipeline data warehouse enterprise yang mengorkestrasikan aliran data secara end-to-end, mulai dari berbagai data source hingga ke lakehouse dan datamart dengan monitoring real-time.</p>
-          </div>
-        </div>
-
-        <!-- Project 2 -->
-        <div class="project-card glass fade-in" data-category="web">
-          <div class="project-thumb" onclick="openLightbox('images/projects/work-2.jpg', 'API Manager Mitratel')">
-            <img src="images/projects/work-2.jpg" alt="API Manager">
-            <div class="project-overlay">
-              <span class="overlay-zoom" aria-label="Zoom gambar"><i class="fas fa-search-plus"></i></span>
-            </div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags">
-              <span>REST API</span>
-              <span>Laravel</span>
-              <span>PostgreSQL</span>
-            </div>
-            <h3>API Manager Mitratel</h3>
-            <p>Sistem manajemen API terpusat untuk Mitratel yang menangani autentikasi, logging, rate limiting, serta monitoring penggunaan API secara komprehensif dan real-time.</p>
-          </div>
-        </div>
-
-        <!-- Project 3 -->
-        <div class="project-card glass fade-in" data-category="web">
-          <div class="project-thumb" onclick="openLightbox('images/projects/work-4.jpg', 'Inhouse App Mitratel')">
-            <img src="images/projects/work-4.jpg" alt="Inhouse App Mitratel">
-            <div class="project-overlay">
-              <span class="overlay-zoom" aria-label="Zoom gambar"><i class="fas fa-search-plus"></i></span>
-            </div>
-          </div>
-          <div class="project-info">
-            <div class="project-tags">
-              <span>Laravel</span>
-              <span>Kubernetes</span>
-              <span>CI/CD</span>
-            </div>
-            <h3>Inhouse App Mitratel</h3>
-            <p>Aplikasi enterprise internal Mitratel yang dirancang untuk mendukung kegiatan operasional seluruh unit bisnis, mencakup workflow automation, reporting, dan integrasi antar departemen.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="text-center mt-2 fade-in">
-        <a href="projects.html" class="btn-outline" style="margin-top: 40px;">
-          <i class="fas fa-th-large"></i> Lihat Semua Proyek
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== BLOG SECTION ==================== -->
-  <section id="blog">
-    <div class="container">
-      <div class="section-header fade-in">
-        <span class="section-tag">Blog</span>
-        <h2 class="section-title">Artikel <span>Terbaru</span></h2>
-        <p class="section-desc">Sharing pengetahuan dan pengalaman seputar teknologi, development, dan engineering.</p>
-      </div>
-
-      <div class="blog-grid">
-        <!-- Blog 1 -->
-        <div class="blog-card glass fade-in">
-          <div class="blog-thumb">
-            <img src="https://cdn-images-1.medium.com/max/1024/1*NhCjwIeMzomviGGCQqEhCA.png" alt="Datawarehousing">
-          </div>
-          <div class="blog-body">
-            <div class="blog-meta">
-              <span class="blog-category">Data Engineering</span>
-              <span><i class="far fa-calendar"></i> 7 Nov 2025</span>
-            </div>
-            <h3>Datawarehousing, Bagaimana Cara Mudahnya?</h3>
-            <p>Banyak tim menunda membangun data warehouse karena takut rumit dan mahal. Padahal, kuncinya bukan pada alat paling canggih, melainkan fokus, desain sederhana, dan eksekusi yang disiplin.</p>
-            <a href="https://medium.com/@m.farras.majid/datawarehousing-bagaimana-cara-mudahnya-72ccb2225d7f" target="_blank" rel="noopener noreferrer" class="blog-read-more">
-              Baca di Medium <i class="fas fa-arrow-right"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Blog 2 -->
-        <div class="blog-card glass fade-in">
-          <div class="blog-thumb">
-            <img src="https://cdn-images-1.medium.com/max/1024/1*Tl8Ksshv7nA5C-ZOgFESxQ.png" alt="Observability Stack Kubernetes">
-          </div>
-          <div class="blog-body">
-            <div class="blog-meta">
-              <span class="blog-category">DevOps</span>
-              <span><i class="far fa-calendar"></i> 5 Nov 2025</span>
-            </div>
-            <h3>Membangun Observability Stack di Kubernetes</h3>
-            <p>Observability adalah kombo tiga serangkai: metrics, logs, dan traces. Stack Prometheus, Loki, Tempo, dan Grafana menjadi solusi open-source yang battle-tested.</p>
-            <a href="https://medium.com/@m.farras.majid/membangun-observability-stack-di-kubernetes-prometheus-loki-grafana-tempo-ad2177b270eb" target="_blank" rel="noopener noreferrer" class="blog-read-more">
-              Baca di Medium <i class="fas fa-arrow-right"></i>
-            </a>
-          </div>
-        </div>
-
-        <!-- Blog 3 -->
-        <div class="blog-card glass fade-in">
-          <div class="blog-thumb">
-            <img src="https://cdn-images-1.medium.com/max/1024/1*gFg9asuWvW2Zrpi5Fb_9kQ.png" alt="Docker Compose vs Kubernetes">
-          </div>
-          <div class="blog-body">
-            <div class="blog-meta">
-              <span class="blog-category">DevOps</span>
-              <span><i class="far fa-calendar"></i> 4 Nov 2025</span>
-            </div>
-            <h3>Docker Compose vs Kubernetes: Kapan Harus Beralih ke K8s?</h3>
-            <p>Banyak tim memulai perjalanan kontainerisasi dengan Docker Compose karena kesederhanaannya. Namun seiring aplikasi tumbuh, kebutuhan operasional ikut meningkat.</p>
-            <a href="https://medium.com/@m.farras.majid/docker-compose-vs-kubernetes-kapan-harus-beralih-ke-k8s-8a3ee759c4f0" target="_blank" rel="noopener noreferrer" class="blog-read-more">
-              Baca di Medium <i class="fas fa-arrow-right"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="text-center mt-2 fade-in">
-        <a href="blog.html" class="btn-outline" style="margin-top: 40px;">
-          <i class="fas fa-newspaper"></i> Lihat Semua Artikel
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== CTA SECTION ==================== -->
-  <section style="padding: 80px 0;">
-    <div class="container">
-      <div class="glass fade-in" style="padding: 60px; text-align: center; border: 1px solid rgba(230,57,70,0.2);">
-        <h2 class="section-title" style="margin-bottom: 16px;">Punya Proyek <span>Menarik?</span></h2>
-        <p class="section-desc" style="margin-bottom: 32px;">
-          Saya selalu terbuka untuk diskusi proyek baru, ide kreatif, atau kesempatan kolaborasi. 
-          Mari berbicara dan wujudkan ide Anda bersama!
-        </p>
-        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-          <a href="contact.html" class="btn-primary">
-            <i class="fas fa-rocket"></i> Let's Talk
-          </a>
-          <a href="https://linkedin.com/in/m-farras-majid" target="_blank" rel="noopener noreferrer" class="btn-outline">
-            <i class="fab fa-linkedin"></i> Connect on LinkedIn
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <a href="index.html" class="nav-logo">Farras<span>.</span></a>
-          <p>Web Developer, Data Engineer & DevOps Engineer. Membangun solusi digital yang inovatif dan scalable untuk bisnis Anda.</p>
-          <div class="footer-social">
-            <a href="https://github.com/mfarrasmajid" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://linkedin.com/in/m-farras-majid" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-            <!-- <a href="https://twitter.com/mfarrasmajid" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a> -->
-            <a href="https://instagram.com/mfarrasmajid" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-          </div>
-        </div>
-        <div class="footer-col">
-          <h4>Quick Links</h4>
-          <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="blog.html">Blog</a></li>
-          </ul>
-        </div>
-        <div class="footer-col">
-          <h4>Services</h4>
-          <ul>
-            <li><a href="contact.html">Web Development</a></li>
-            <li><a href="contact.html">Data Engineering</a></li>
-            <li><a href="contact.html">DevOps Consulting</a></li>
-            <li><a href="contact.html">Cloud Architecture</a></li>
-            <li><a href="contact.html">Technical Writing</a></li>
-          </ul>
-        </div>
-        <div class="footer-col footer-newsletter">
-          <h4>Stay Updated</h4>
-          <p>Subscribe untuk mendapatkan artikel dan tips terbaru langsung ke inbox Anda.</p>
-          <form class="footer-newsletter-form" onsubmit="return false;">
-            <input type="email" placeholder="Email address" aria-label="Email address">
-            <button type="submit" aria-label="Subscribe"><i class="fas fa-paper-plane"></i></button>
-          </form>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 M. Farras Majid. All rights reserved.</p>
-        <div class="footer-bottom-links">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
-          <a href="sitemap.xml">Sitemap</a>
-        </div>
-      </div>
-    </div>
+  <footer class="site-footer shell">
+    <span>© M. Farras Majid</span>
+    <nav aria-label="Profil lainnya">
+      <a href="https://github.com/mfarrasmajid">GitHub</a>
+      <a href="https://linkedin.com/in/m-farras-majid">LinkedIn</a>
+    </nav>
   </footer>
-
-  <!-- Back to Top -->
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <i class="fas fa-chevron-up"></i>
-  </button>
-
-  <!-- Lightbox Modal -->
-  <div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightbox()">
-    <button class="lightbox-close" onclick="closeLightbox()" aria-label="Tutup">&times;</button>
-    <img class="lightbox-img" id="lightboxImg" alt="" onclick="event.stopPropagation()">
-    <p class="lightbox-caption" id="lightboxCaption"></p>
-  </div>
-
-  <!-- Main JS -->
-  <script src="js/main.js"></script>
 </body>
 </html>
