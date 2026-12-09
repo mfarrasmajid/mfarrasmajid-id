@@ -1,6 +1,6 @@
 const roles = [
   {
-    name: 'Full Stack Developer', duration: '04', unit: 'Tahun',
+    name: 'Full Stack Developer', years: '04', months: '00',
     achievements: [
       [2022, 'Aplikasi operasional internal', 'Membuat formulir digital dan dasbor untuk menggantikan rekap manual.'],
       [2023, 'Integrasi frontend dan API', 'Menghubungkan antarmuka dengan layanan backend serta menambahkan validasi data.'],
@@ -8,7 +8,7 @@ const roles = [
     ],
   },
   {
-    name: 'DevOps Engineer', duration: '03', unit: 'Tahun',
+    name: 'DevOps Engineer', years: '03', months: '05',
     achievements: [
       [2023, 'Pipeline CI/CD pertama', 'Mengotomatisasi pengujian dan pengiriman aplikasi ke lingkungan staging.'],
       [2024, 'Pemantauan layanan', 'Menyusun dasbor metrik dan notifikasi untuk mendeteksi gangguan lebih awal.'],
@@ -16,7 +16,7 @@ const roles = [
     ],
   },
   {
-    name: 'Data Platform Engineer', duration: '02', unit: 'Tahun',
+    name: 'Data Platform Engineer', years: '02', months: '00',
     achievements: [
       [2024, 'Ingesti data terjadwal', 'Menyatukan beberapa sumber data operasional dalam satu pipeline terjadwal.'],
       [2025, 'Pemeriksaan kualitas data', 'Menambahkan pemeriksaan duplikasi dan kelengkapan sebelum data masuk ke laporan.'],
@@ -24,7 +24,7 @@ const roles = [
     ],
   },
   {
-    name: 'Kubernetes Engineer', duration: '14', unit: 'Bulan',
+    name: 'Kubernetes Engineer', years: '01', months: '02',
     achievements: [
       [2025, 'Migrasi layanan ke Kubernetes', 'Memindahkan layanan ke cluster dan menyiapkan pemeriksaan kesehatan aplikasi.'],
       [2025, 'Konfigurasi lintas lingkungan', 'Merapikan konfigurasi agar perubahan staging dan produksi lebih mudah ditinjau.'],
@@ -32,7 +32,7 @@ const roles = [
     ],
   },
   {
-    name: 'Business Analyst', duration: '18', unit: 'Bulan',
+    name: 'Business Analyst', years: '01', months: '06',
     achievements: [
       [2024, 'Pemetaan proses bisnis', 'Mewawancarai pengguna dan mendokumentasikan alur kerja serta hambatannya.'],
       [2025, 'Prioritas kebutuhan produk', 'Menyusun kebutuhan dan kriteria penerimaan bersama tim bisnis dan teknis.'],
@@ -91,8 +91,8 @@ function wrap(position) {
 }
 
 function setSlide(element, item) {
-  element.querySelector('.duration').textContent = item.duration;
-  element.querySelector('.unit').textContent = `${item.unit} pengalaman`;
+  element.querySelector('.duration-years').textContent = item.years;
+  element.querySelector('.duration-months').textContent = item.months;
   element.querySelector('.role').textContent = item.name;
 }
 
