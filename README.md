@@ -1,6 +1,6 @@
 # Portofolio M. Farras Majid
 
-Portofolio satu halaman dengan carousel pengalaman. Geser dengan jari atau mouse, gunakan tombol panah, atau pilih peran melalui indikator. Durasi di `js/main.js` adalah contoh yang bisa diganti. Mode gelap atau terang disimpan di browser.
+Portofolio satu halaman dengan carousel pengalaman. Geser dengan jari atau mouse, klik preview di kiri atau kanan, atau gunakan tombol panah pada keyboard. Durasi di `js/main.js` adalah contoh yang bisa diganti. Mode gelap atau terang disimpan di browser.
 
 ## Buka dan deploy
 
