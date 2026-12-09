@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Portofolio M. Farras Majid. Jelajahi pengalaman lintas pengembangan software, data, dan infrastruktur.">
-  <title>M. Farras Majid — Portofolio</title>
+  <meta name="description" content="Portofolio M Farras Majid. Jelajahi pengalaman lintas pengembangan software, data, dan infrastruktur.">
+  <title>M Farras Majid — Portofolio</title>
   <link rel="icon" href="images/icon-shadalkane-white.png">
   <link rel="stylesheet" href="css/style.css">
   <script>
@@ -20,12 +20,17 @@
 <body>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="index.html" aria-label="M. Farras Majid, beranda">
+      <a class="brand" href="index.html" aria-label="M Farras Majid, beranda">
         <img src="images/mfarrasmajid-wordmark.svg" width="224" height="30" alt="">
       </a>
       <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Mode gelap">
-        <span class="theme-icon" aria-hidden="true"></span>
-        <span class="theme-label" aria-hidden="true">Mode gelap</span>
+        <svg class="theme-icon theme-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"></path>
+        </svg>
+        <svg class="theme-icon theme-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.5 15.4A9 9 0 0 1 8.6 3.5a9 9 0 1 0 11.9 11.9Z"></path>
+        </svg>
       </button>
     </div>
   </header>
@@ -38,21 +43,13 @@
 
     <section class="experience" aria-label="Pengalaman berdasarkan peran">
       <div class="carousel" tabindex="0" aria-label="Geser atau gunakan tombol panah untuk mengganti peran">
-        <button class="neighbor neighbor-prev" type="button">
-          <span class="neighbor-count">18</span>
-          <span class="neighbor-unit">Bulan</span>
-          <span class="neighbor-role">Business Analyst</span>
-        </button>
+        <button class="neighbor neighbor-prev" type="button" aria-label="Peran sebelumnya"></button>
         <div class="slide" aria-live="polite" aria-atomic="true">
           <span class="duration">04</span>
           <span class="unit">Tahun pengalaman</span>
           <h2 class="role">Full Stack Developer</h2>
         </div>
-        <button class="neighbor neighbor-next" type="button">
-          <span class="neighbor-count">03</span>
-          <span class="neighbor-unit">Tahun</span>
-          <span class="neighbor-role">DevOps Engineer</span>
-        </button>
+        <button class="neighbor neighbor-next" type="button" aria-label="Peran berikutnya"></button>
       </div>
     </section>
 
@@ -79,7 +76,7 @@
   </main>
 
   <footer class="site-footer shell">
-    <span>© <time id="copyright-year" datetime="2026">2026</time> M. Farras Majid</span>
+    <span>© <time id="copyright-year" datetime="2026">2026</time> M Farras Majid</span>
     <nav aria-label="Profil lainnya">
       <a href="https://github.com/mfarrasmajid">GitHub</a>
       <a href="https://linkedin.com/in/m-farras-majid">LinkedIn</a>
