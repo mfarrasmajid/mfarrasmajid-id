@@ -93,13 +93,13 @@ function select(position, direction) {
     carousel.append(departing);
     outgoing = departing;
     departing.animate([
-      { transform: style.transform, opacity: style.opacity },
-      { transform: `translateX(${-direction * 90}px) scale(.83)`, opacity: 0 },
+      { transform: style.transform, opacity: style.opacity, filter: 'blur(0)' },
+      { transform: `translateX(${-direction * 90}px) scale(.83)`, opacity: 0, filter: 'blur(5px)' },
     ], { duration: 260, easing: 'ease-out', fill: 'forwards' }).onfinish = () => departing.remove();
 
     entrance = slide.animate([
-      { transform: `translateX(${direction * 72}px) scale(.88)`, opacity: 0 },
-      { transform: 'translateX(0) scale(1)', opacity: 1 },
+      { transform: `translateX(${direction * 72}px) scale(.88)`, opacity: 0, filter: 'blur(6px)' },
+      { transform: 'translateX(0) scale(1)', opacity: 1, filter: 'blur(0)' },
     ], { duration: 390, easing: 'cubic-bezier(.2,.75,.25,1)' });
   }
 
